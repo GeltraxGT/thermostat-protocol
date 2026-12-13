@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Thermostat Protocol CLI (simulation only).
+
+Usage:
+    bin/thermostat demo  [--scenario X] [--seed N]
+    bin/thermostat bench
+    bin/thermostat sim   [--scenario X] [--controller Y] [--seed N]
+
+Exit codes: 0 ok, 2 usage error or refusal (core absent / invalid
+controller or scenario), 1 error.
+
+If the simulation core (thermostat/core.py, Slice A) is absent, every
+subcommand refuses with exit 2 and prints no metrics: numbers are never
+fabricated. Python stdlib only, 3.10+.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# Names from CONTRACT.md, used to validate arguments (and to refuse
+# honestly) before the core is available. When the core is present its
+# own CONTROLLERS/SCENARIOS are authoritative and simulate() validates.
+CONTROLLERS = ("bang_bang", "hysteresis", "anticipator", "pid", "pid_windup")
+SCENARIOS = (
+    "mild",
+    "cold_snap",
+    "door_open",
+    "noisy_sensor",
+    "laggy_sensor",
+    "setback_recovery",
+)
+
+
+def _load_core():
+    """Import the real core, or return None if it is absent."""
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    try:
+        from thermostat import core
+    except ModuleNotFoundError as exc:
+        if exc.name is not None and (
+            exc.name == "thermostat" or exc.name.startswith("thermostat.")
+        ):
+            return None
+        raise
+    return core
+
+
+def _refuse() -> int:
+    print(
+        "refusing: thermostat core (thermostat/core.py, Slice A) is "
+        "absent. No metrics printed; numbers are never fabricated.",
+        file=sys.stderr,
+    )
+    return 2
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="thermostat",
+        description=(
+            "Thermostat Protocol: control loops for autoscaling, "
+            "borrowed from the humble thermostat. Simulation only."
+        ),
+    )
+    sub = parser.add_subparsers(dest="command", metavar="command")
+
+    demo = sub.add_parser(
+        "demo",
+        help="run every controller on one scenario and print a summary table",
+    )
+    demo.add_argument("--scenario", default="mild", choices=SCENARIOS)
+    demo.add_argument("--seed", type=int, default=42)
+
+    sub.add_parser(
+        "bench",
+        help="run bench/bench.py (all scenarios x controllers x seeds 42..46)",
+    )
+
+    sim = sub.add_parser(
+        "sim", help="run one simulation and print its metrics as JSON"
+    )
+    sim.add_argument("--scenario", default="mild", choices=SCENARIOS)
+    sim.add_argument("--controller", default="hysteresis", choices=CONTROLLERS)
+    sim.add_argument("--seed", type=int, default=42)
+    return parser
+
+
+def _cmd_demo(core, scenario: str, seed: int) -> int:
+    print(
+        f"Thermostat Protocol demo (simulation only): "
+        f"scenario={scenario} seed={seed}"
+    )
+    header = (
+        f"{'controller':<14} {'comfort':>8} {'energy':>8} "
+        f"{'switches':>9} {'short':>6} {'wear':>7} {'overshoot':>10}"
+    )
+    print(header)
+    print("-" * len(header))
+    for controller in core.CONTROLLERS:
+        m = core.simulate(controller, scenario, seed=seed)
+        print(
+            f"{controller:<14} {m['comfort_pct']:>8.3f} {m['energy']:>8.1f} "
+            f"{m['switches']:>9} {m['short_cycles']:>6} {m['wear']:>7} "
+            f"{m['overshoot']:>10.3f}"
+        )
+    print(
+        "comfort = share of ticks within +/-0.5 of setpoint; "
+        "energy = full-power ticks; short = short cycles (<5 ticks); "
+        "wear = switches + 4*short_cycles (arbitrary units)."
+    )
+    return 0
+
+
+def _cmd_bench() -> int:
+    bench_py = ROOT / "bench" / "bench.py"
+    if not bench_py.is_file():
+        print(f"error: {bench_py} not found", file=sys.stderr)
+        return 1
+    proc = subprocess.run([sys.executable, str(bench_py)])
+    # bench.py already speaks 0 ok / 2 refusal / 1 error; pass it through.
+    return proc.returncode if proc.returncode in (0, 1, 2) else 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = _build_parser()
+    args = parser.parse_args(argv)  # argparse exits 2 on usage error, 0 on --help
+    if args.command is None:
+        parser.print_usage(sys.stderr)
+        return 2
+
+    if args.command == "bench":
+        return _cmd_bench()
+
+    try:
+        core = _load_core()
+    except Exception as exc:  # core present but broken: an error, not a refusal
+        print(f"error: thermostat core failed to import: {exc!r}", file=sys.stderr)
+        return 1
+    if core is None:
+        return _refuse()
+
+    try:
+        if args.command == "demo":
+            return _cmd_demo(core, args.scenario, args.seed)
+        # sim
+        metrics = core.simulate(args.controller, args.scenario, seed=args.seed)
+    except ValueError as exc:
+        print(f"usage error: {exc}", file=sys.stderr)
+        return 2
+    except Exception as exc:
+        print(f"error: simulation failed: {exc!r}", file=sys.stderr)
+        return 1
+    print(json.dumps(metrics, indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
