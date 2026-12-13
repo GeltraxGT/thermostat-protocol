@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermostat Protocol — in-browser simulation</title>
+<style>
+  :root{
+    --paper:#f7f3ea; --surface:#fffdf7; --ink:#1d2421; --muted:#5c665f;
+    --line:#d8d0bf; --teal:#14665a; --amber:#b45f06; --amber-soft:#f3d9ae;
+    --focus:#0b5cad; --radius:10px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:1060px;margin:0 auto;padding:28px 20px 48px}
+  h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
+  h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px;color:var(--muted)}
+  p{margin:0 0 12px}
+  .label{display:inline-block;border:1px solid var(--amber);color:var(--amber);
+    border-radius:999px;padding:2px 10px;font-size:13px;font-weight:650;margin-bottom:14px;background:var(--surface)}
+  .lede{max-width:68ch;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:300px 1fr;gap:18px;margin-top:22px}
+  @media (max-width:780px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .stack{display:grid;gap:18px}
+  fieldset{border:0;margin:0;padding:0}
+  legend{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin-bottom:10px}
+  .choices{display:flex;flex-wrap:wrap;gap:8px}
+  .choices label{border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;background:var(--paper)}
+  .choices input{accent-color:var(--teal);margin-right:6px}
+  .choices label:has(input:checked){border-color:var(--teal);font-weight:700;box-shadow:inset 0 0 0 1px var(--teal)}
+  button{font:inherit;border:1px solid var(--ink);background:var(--ink);color:var(--surface);
+    border-radius:8px;padding:8px 14px;cursor:pointer}
+  button.secondary{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  .dial-wrap{text-align:center}
+  .dial{width:210px;height:210px;margin:0 auto;display:block}
+  .big{font-size:44px;font-weight:750;line-height:1;font-variant-numeric:tabular-nums}
+  .unit{color:var(--muted);font-size:14px}
+  input[type="range"]{width:100%;accent-color:var(--teal);height:36px}
+  .dial-row{display:flex;align-items:center;gap:10px}
+  .dial-row button{width:42px;height:42px;padding:0;font-size:22px}
+  canvas{width:100%;height:340px;display:block;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:14px;margin-top:10px}
+  .swatch{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px;background:var(--teal)}
+  .swatch.setpoint{background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 10px);height:3px}
+  .swatch.heater{background:var(--amber-soft);height:12px;border:1px solid var(--amber)}
+  .counters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:780px){.counters{grid-template-columns:repeat(2,1fr)}}
+  .counter{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--paper)}
+  .counter .value{font-size:28px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.15}
+  .counter .name{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  .status{font-weight:650}
+  .muted{color:var(--muted)}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  #loading{border:1px dashed var(--amber);border-radius:var(--radius);padding:16px;margin-top:18px;background:var(--surface)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  footer{margin-top:22px;color:var(--muted);font-size:14px;max-width:78ch}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<main>
+  <span class="label">In-browser simulation — not a real thermostat, not live data</span>
+  <h1>Thermostat Protocol</h1>
+  <p class="lede">Five controllers fight the same room: bang-bang, hysteresis, a heat
+  anticipator, PID, and PID with its anti-windup removed. “Temperature” stands in for
+  utilisation or queue pressure, the heater for capacity you add, and the setpoint for
+  your SLO target. This page mirrors the core rules in miniature; the benchmark numbers
+  in the repository are authoritative.</p>
+
+  <div id="loading" role="status">Loading simulation…</div>
+  <noscript><p><strong>JavaScript is off.</strong> The in-browser simulation needs JavaScript to run; nothing here is measured from a real room.</p></noscript>
+
+  <div class="grid" id="app" hidden>
+    <div class="stack">
+      <section class="card dial-wrap" aria-labelledby="dial-heading">
+        <h2 id="dial-heading">Thermostat dial</h2>
+        <svg class="dial" viewBox="0 0 200 200" role="img" aria-labelledby="dial-title dial-desc">
+          <title id="dial-title">Setpoint dial</title>
+          <desc id="dial-desc">Arc showing the setpoint between 15 and 26 degrees Celsius. Use the slider or the minus and plus buttons to change it.</desc>
+          <circle cx="100" cy="100" r="82" fill="none" stroke="#d8d0bf" stroke-width="14"
+                  stroke-dasharray="386 516" transform="rotate(135 100 100)" stroke-linecap="round"/>
+          <circle id="dial-arc" cx="100" cy="100" r="82" fill="none" stroke="#14665a" stroke-width="14"
+                  stroke-dasharray="0 516" transform="rotate(135 100 100)" stroke-linecap="round"/>
+          <line id="dial-needle" x1="100" y1="100" x2="100" y2="42" stroke="#b45f06" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="7" fill="#1d2421"/>
+        </svg>
+        <div class="big"><span id="setpoint-value">21.0</span><span class="unit"> °C setpoint</span></div>
+        <p class="muted">Room now <strong id="temp-value">21.0 °C</strong> · sensed <span id="sensed-value">21.0 °C</span></p>
+        <div class="dial-row">
+          <button type="button" id="setpoint-down" aria-label="Lower setpoint by half a degree">−</button>
+          <label class="sr-only" for="setpoint">Setpoint in degrees Celsius</label>
+          <input id="setpoint" type="range" min="15" max="26" step="0.5" value="21"
+                 aria-describedby="setpoint-note">
+          <button type="button" id="setpoint-up" aria-label="Raise setpoint by half a degree">+</button>
+        </div>
+        <p class="muted" id="setpoint-note">Keyboard: focus the slider, then use arrow keys.
+        In setback recovery the schedule (17 °C, then 21 °C at tick 180) applies until you move the dial.</p>
+        <p class="status" id="heater-status">Heater: off</p>
+        <p class="status" id="comfort-status">Comfort: within half a degree of setpoint</p>
+      </section>
+
+      <section class="card">
+        <div class="controls" aria-label="Simulation controls">
+          <button type="button" id="play-pause">Pause</button>
+          <button type="button" id="step" class="secondary">Step one tick</button>
+          <button type="button" id="reset" class="secondary">Reset</button>
+        </div>
+        <p class="muted" id="motion-note"></p>
+        <p class="muted">Tick <span id="tick-value">0</span> of 720 (1 tick = 1 minute of room time).
+        Changing controller or scenario resets the run so every controller faces the same seeded noise trace.</p>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="card">
+        <fieldset>
+          <legend>Controller</legend>
+          <div class="choices" id="controllers">
+            <label><input type="radio" name="controller" value="bang_bang">Bang-bang</label>
+            <label><input type="radio" name="controller" value="hysteresis" checked>Hysteresis</label>
+            <label><input type="radio" name="controller" value="anticipator">Anticipator</label>
+            <label><input type="radio" name="controller" value="pid">PID</label>
+            <label><input type="radio" name="controller" value="pid_windup">PID, no anti-windup</label>
+          </div>
+        </fieldset>
+        <p class="muted" id="controller-note"></p>
+      </section>
+
+      <section class="card">
+        <h2>Scenario</h2>
+        <div class="choices" id="scenarios" role="group" aria-label="Scenario">
+          <button type="button" class="secondary" data-scenario="mild" aria-pressed="true">Mild</button>
+          <button type="button" class="secondary" data-scenario="cold_snap" aria-pressed="false">Cold snap</button>
+          <button type="button" class="secondary" data-scenario="door_open" aria-pressed="false">Door open</button>
+          <button type="button" class="secondary" data-scenario="noisy_sensor" aria-pressed="false">Noisy sensor</button>
+          <button type="button" class="secondary" data-scenario="laggy_sensor" aria-pressed="false">Laggy sensor</button>
+          <button type="button" class="secondary" data-scenario="setback_recovery" aria-pressed="false">Setback recovery</button>
+        </div>
+        <p class="muted" id="scenario-note"></p>
+      </section>
+
+      <section class="card" aria-labelledby="chart-heading">
+        <h2 id="chart-heading">Temperature vs setpoint</h2>
+        <canvas id="chart" width="900" height="340" role="img"
+          aria-label="Live chart of room temperature against the setpoint, with shaded bands while the heater is on. The counters and status text below state the same information in words."></canvas>
+        <div class="legend">
+          <span><span class="swatch"></span>Room temperature (solid line)</span>
+          <span><span class="swatch setpoint"></span>Setpoint (dashed line)</span>
+          <span><span class="swatch heater"></span>Heater on (shaded band, labelled in the status text)</span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="counters-heading">
+        <h2 id="counters-heading">Counters, in words</h2>
+        <div class="counters">
+          <div class="counter"><div class="name">Comfort</div>
+            <div class="value" id="comfort-value">100%</div>
+            <div class="muted">of ticks within ±0.5 °C of setpoint</div></div>
+          <div class="counter"><div class="name">Energy</div>
+            <div class="value" id="energy-value">0</div>
+            <div class="muted">full-power heater ticks used</div></div>
+          <div class="counter"><div class="name">Switches</div>
+            <div class="value" id="switches-value">0</div>
+            <div class="muted">heater on/off transitions</div></div>
+          <div class="counter"><div class="name">Short cycles</div>
+            <div class="value" id="short-value">0</div>
+            <div class="muted">on-periods shorter than 5 ticks</div></div>
+        </div>
+        <p class="status" id="run-status" aria-live="polite">Simulation running.</p>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <p>Model in miniature: temperature moves toward ambient with time constant 60 ticks,
+    plus 0.12 °C per tick at full heater output. The sensor may lag and carries seeded
+    Gaussian noise. Hysteresis deadband ±0.5 °C; anticipator biases the sensor +0.4 °C
+    while heating; PID gains Kp 0.8, Ki 0.02, Kd 2.0 with conditional-integration
+    anti-windup (removed in the windup variant). Short-cycling is the wear term:
+    in autoscaling terms, instance churn damage. Simulation only — bench numbers are authoritative.</p>
+  </footer>
+</main>
+<script src="thermostat.js"></script>
+</body>
+</html>
