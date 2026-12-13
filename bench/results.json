@@ -1,0 +1,778 @@
+{
+  "controllers": [
+    "bang_bang",
+    "hysteresis",
+    "anticipator",
+    "pid",
+    "pid_windup"
+  ],
+  "note": "Simulation only. Means over seeds 42..46 per (controller, scenario), identical noise/disturbance trace per (scenario, seed) across controllers. See SPEC.md section 10 (measurement rules).",
+  "results": [
+    {
+      "controller": "bang_bang",
+      "means": {
+        "comfort_pct": 1.0,
+        "energy": 495.8,
+        "final_temp": 20.993693488030758,
+        "max_deviation": 0.23561048960219325,
+        "mean_abs_error": 0.06370116447299769,
+        "overshoot": 0.12769971240770275,
+        "rmse": 0.07947980010604946,
+        "short_cycles": 62.6,
+        "switches": 230.6,
+        "undershoot": 0.23561048960219325,
+        "wear": 481.0
+      },
+      "runs": 5,
+      "scenario": "mild",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "hysteresis",
+      "means": {
+        "comfort_pct": 0.8847222222222222,
+        "energy": 496.2,
+        "final_temp": 20.8083786103648,
+        "max_deviation": 0.6887525480511762,
+        "mean_abs_error": 0.2854281741259986,
+        "overshoot": 0.5899091779324103,
+        "rmse": 0.3312777920289061,
+        "short_cycles": 0.0,
+        "switches": 32.6,
+        "undershoot": 0.6887525480511762,
+        "wear": 32.6
+      },
+      "runs": 5,
+      "scenario": "mild",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "anticipator",
+      "means": {
+        "comfort_pct": 0.8636111111111111,
+        "energy": 476.0,
+        "final_temp": 20.83584760320763,
+        "max_deviation": 0.7072970466645906,
+        "mean_abs_error": 0.25734377931439684,
+        "overshoot": 0.21629002252526774,
+        "rmse": 0.3173436818265536,
+        "short_cycles": 0.0,
+        "switches": 51.2,
+        "undershoot": 0.7072970466645906,
+        "wear": 51.2
+      },
+      "runs": 5,
+      "scenario": "mild",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "pid",
+      "means": {
+        "comfort_pct": 0.9677777777777777,
+        "energy": 494.6490628548656,
+        "final_temp": 21.002523912177022,
+        "max_deviation": 0.5897125290181542,
+        "mean_abs_error": 0.06210737202539764,
+        "overshoot": 0.04858010267075201,
+        "rmse": 0.13910100328653424,
+        "short_cycles": 43.8,
+        "switches": 185.8,
+        "undershoot": 0.5897125290181542,
+        "wear": 361.0
+      },
+      "runs": 5,
+      "scenario": "mild",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "pid_windup",
+      "means": {
+        "comfort_pct": 0.9677777777777777,
+        "energy": 495.28476875739136,
+        "final_temp": 21.005551113286913,
+        "max_deviation": 0.5903406496032304,
+        "mean_abs_error": 0.059792763296415474,
+        "overshoot": 0.05378031378610828,
+        "rmse": 0.1374565731112749,
+        "short_cycles": 43.0,
+        "switches": 184.2,
+        "undershoot": 0.5903406496032304,
+        "wear": 356.2
+      },
+      "runs": 5,
+      "scenario": "mild",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "bang_bang",
+      "means": {
+        "comfort_pct": 0.3961111111111111,
+        "energy": 634.6,
+        "final_temp": 20.979956579608253,
+        "max_deviation": 7.781955417530594,
+        "mean_abs_error": 3.660425391586628,
+        "overshoot": 0.1108104433391297,
+        "rmse": 4.96886897473537,
+        "short_cycles": 25.6,
+        "switches": 89.2,
+        "undershoot": 7.781955417530594,
+        "wear": 191.6
+      },
+      "runs": 5,
+      "scenario": "cold_snap",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "hysteresis",
+      "means": {
+        "comfort_pct": 0.3516666666666667,
+        "energy": 633.6,
+        "final_temp": 21.07581862014721,
+        "max_deviation": 7.782714631869624,
+        "mean_abs_error": 3.7696120526511647,
+        "overshoot": 0.5642429968169538,
+        "rmse": 4.994347442299396,
+        "short_cycles": 0.0,
+        "switches": 13.0,
+        "undershoot": 7.782714631869624,
+        "wear": 13.0
+      },
+      "runs": 5,
+      "scenario": "cold_snap",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "anticipator",
+      "means": {
+        "comfort_pct": 0.3327777777777778,
+        "energy": 623.4,
+        "final_temp": 20.957580238657496,
+        "max_deviation": 7.783002223015669,
+        "mean_abs_error": 3.7735718366363273,
+        "overshoot": 0.1875611285361643,
+        "rmse": 5.002734082429235,
+        "short_cycles": 0.0,
+        "switches": 19.6,
+        "undershoot": 7.783002223015669,
+        "wear": 19.6
+      },
+      "runs": 5,
+      "scenario": "cold_snap",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "pid",
+      "means": {
+        "comfort_pct": 0.3669444444444444,
+        "energy": 631.8081429174227,
+        "final_temp": 21.01607576597789,
+        "max_deviation": 7.781862068926003,
+        "mean_abs_error": 3.6895440805019453,
+        "overshoot": 0.06890827166316597,
+        "rmse": 4.967961151825831,
+        "short_cycles": 18.6,
+        "switches": 70.6,
+        "undershoot": 7.781862068926003,
+        "wear": 145.0
+      },
+      "runs": 5,
+      "scenario": "cold_snap",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "pid_windup",
+      "means": {
+        "comfort_pct": 0.2633333333333333,
+        "energy": 659.4095561496747,
+        "final_temp": 22.71543993420834,
+        "max_deviation": 7.78183974394928,
+        "mean_abs_error": 3.8156829094516027,
+        "overshoot": 1.7154399342083408,
+        "rmse": 4.984677812066088,
+        "short_cycles": 14.2,
+        "switches": 49.8,
+        "undershoot": 7.78183974394928,
+        "wear": 106.6
+      },
+      "runs": 5,
+      "scenario": "cold_snap",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "bang_bang",
+      "means": {
+        "comfort_pct": 0.8802777777777777,
+        "energy": 526.0,
+        "final_temp": 20.964738595266333,
+        "max_deviation": 4.837540210348813,
+        "mean_abs_error": 0.3583589989382532,
+        "overshoot": 0.1316005059922908,
+        "rmse": 0.971952502306572,
+        "short_cycles": 57.6,
+        "switches": 200.4,
+        "undershoot": 4.837540210348813,
+        "wear": 430.8
+      },
+      "runs": 5,
+      "scenario": "door_open",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "hysteresis",
+      "means": {
+        "comfort_pct": 0.7880555555555555,
+        "energy": 532.6,
+        "final_temp": 21.325130661005364,
+        "max_deviation": 4.734064529691887,
+        "mean_abs_error": 0.5346819512873298,
+        "overshoot": 0.59555438770129,
+        "rmse": 0.988118023753507,
+        "short_cycles": 0.0,
+        "switches": 28.6,
+        "undershoot": 4.734064529691887,
+        "wear": 28.6
+      },
+      "runs": 5,
+      "scenario": "door_open",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "anticipator",
+      "means": {
+        "comfort_pct": 0.7611111111111111,
+        "energy": 507.8,
+        "final_temp": 20.848780732755227,
+        "max_deviation": 4.939409160211302,
+        "mean_abs_error": 0.5372096002935894,
+        "overshoot": 0.1967754313424514,
+        "rmse": 1.0412871240227526,
+        "short_cycles": 0.0,
+        "switches": 45.0,
+        "undershoot": 4.939409160211302,
+        "wear": 45.0
+      },
+      "runs": 5,
+      "scenario": "door_open",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "pid",
+      "means": {
+        "comfort_pct": 0.8522222222222222,
+        "energy": 524.8344547706481,
+        "final_temp": 20.993148559473116,
+        "max_deviation": 4.834957612814572,
+        "mean_abs_error": 0.36635899177990505,
+        "overshoot": 0.08702846106161602,
+        "rmse": 0.9783502021163656,
+        "short_cycles": 41.4,
+        "switches": 168.0,
+        "undershoot": 4.834957612814572,
+        "wear": 333.6
+      },
+      "runs": 5,
+      "scenario": "door_open",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "pid_windup",
+      "means": {
+        "comfort_pct": 0.6383333333333333,
+        "energy": 555.4219483045259,
+        "final_temp": 21.003165307003886,
+        "max_deviation": 4.831670287121104,
+        "mean_abs_error": 0.6557141904014732,
+        "overshoot": 1.83944028396268,
+        "rmse": 1.1611412435791955,
+        "short_cycles": 41.4,
+        "switches": 146.4,
+        "undershoot": 4.831670287121104,
+        "wear": 312.0
+      },
+      "runs": 5,
+      "scenario": "door_open",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "bang_bang",
+      "means": {
+        "comfort_pct": 0.9961111111111112,
+        "energy": 479.6,
+        "final_temp": 20.745609444096374,
+        "max_deviation": 0.5443188671155739,
+        "mean_abs_error": 0.18996693812023743,
+        "overshoot": 0.1716467370512312,
+        "rmse": 0.21963283540016892,
+        "short_cycles": 119.2,
+        "switches": 305.0,
+        "undershoot": 0.5443188671155739,
+        "wear": 781.8
+      },
+      "runs": 5,
+      "scenario": "noisy_sensor",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "hysteresis",
+      "means": {
+        "comfort_pct": 0.9522222222222222,
+        "energy": 486.8,
+        "final_temp": 20.812563771007557,
+        "max_deviation": 0.821844927009208,
+        "mean_abs_error": 0.20826817951207013,
+        "overshoot": 0.463647291685178,
+        "rmse": 0.257903414419156,
+        "short_cycles": 7.0,
+        "switches": 83.6,
+        "undershoot": 0.821844927009208,
+        "wear": 111.6
+      },
+      "runs": 5,
+      "scenario": "noisy_sensor",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "anticipator",
+      "means": {
+        "comfort_pct": 0.8641666666666665,
+        "energy": 466.4,
+        "final_temp": 20.635780226823663,
+        "max_deviation": 0.8202079363337482,
+        "mean_abs_error": 0.30894721631114336,
+        "overshoot": 0.14806136824807795,
+        "rmse": 0.35041291098972455,
+        "short_cycles": 34.4,
+        "switches": 155.2,
+        "undershoot": 0.8202079363337482,
+        "wear": 292.8
+      },
+      "runs": 5,
+      "scenario": "noisy_sensor",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "pid",
+      "means": {
+        "comfort_pct": 0.8013888888888889,
+        "energy": 467.04611227791804,
+        "final_temp": 20.855415596338833,
+        "max_deviation": 0.8607734772324619,
+        "mean_abs_error": 0.32040566485651667,
+        "overshoot": 0.08612853348332408,
+        "rmse": 0.37761986225864635,
+        "short_cycles": 185.8,
+        "switches": 404.4,
+        "undershoot": 0.8607734772324619,
+        "wear": 1147.6
+      },
+      "runs": 5,
+      "scenario": "noisy_sensor",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "pid_windup",
+      "means": {
+        "comfort_pct": 0.9275,
+        "energy": 492.074873151224,
+        "final_temp": 21.03160360545288,
+        "max_deviation": 0.7440455219241044,
+        "mean_abs_error": 0.15774965684099773,
+        "overshoot": 0.29821604440414545,
+        "rmse": 0.22559043647269666,
+        "short_cycles": 164.0,
+        "switches": 375.2,
+        "undershoot": 0.7440455219241044,
+        "wear": 1031.2
+      },
+      "runs": 5,
+      "scenario": "noisy_sensor",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "bang_bang",
+      "means": {
+        "comfort_pct": 0.7105555555555556,
+        "energy": 476.0,
+        "final_temp": 20.857180108483828,
+        "max_deviation": 1.0144688008968579,
+        "mean_abs_error": 0.3671180771919712,
+        "overshoot": 0.4532450966865447,
+        "rmse": 0.45219815093220134,
+        "short_cycles": 12.0,
+        "switches": 52.8,
+        "undershoot": 1.0144688008968579,
+        "wear": 100.8
+      },
+      "runs": 5,
+      "scenario": "laggy_sensor",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "hysteresis",
+      "means": {
+        "comfort_pct": 0.49388888888888893,
+        "energy": 482.8,
+        "final_temp": 20.919447073391648,
+        "max_deviation": 1.4077824184106205,
+        "mean_abs_error": 0.5413175988628135,
+        "overshoot": 0.8421689299850883,
+        "rmse": 0.6439298959639937,
+        "short_cycles": 0.0,
+        "switches": 18.0,
+        "undershoot": 1.4077824184106205,
+        "wear": 18.0
+      },
+      "runs": 5,
+      "scenario": "laggy_sensor",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "anticipator",
+      "means": {
+        "comfort_pct": 0.5886111111111111,
+        "energy": 456.2,
+        "final_temp": 20.142127333585172,
+        "max_deviation": 1.4159526289708197,
+        "mean_abs_error": 0.5175328427232795,
+        "overshoot": 0.5279665077163308,
+        "rmse": 0.6422678815554301,
+        "short_cycles": 0.0,
+        "switches": 22.0,
+        "undershoot": 1.4159526289708197,
+        "wear": 22.0
+      },
+      "runs": 5,
+      "scenario": "laggy_sensor",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "pid",
+      "means": {
+        "comfort_pct": 0.9661111111111111,
+        "energy": 494.47184473186206,
+        "final_temp": 20.98913067215016,
+        "max_deviation": 0.8167951195094126,
+        "mean_abs_error": 0.06810208163366793,
+        "overshoot": 0.08026835950195021,
+        "rmse": 0.1541488097530253,
+        "short_cycles": 53.6,
+        "switches": 199.0,
+        "undershoot": 0.8167951195094126,
+        "wear": 413.4
+      },
+      "runs": 5,
+      "scenario": "laggy_sensor",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "pid_windup",
+      "means": {
+        "comfort_pct": 0.966388888888889,
+        "energy": 495.563210385845,
+        "final_temp": 20.9914335878245,
+        "max_deviation": 0.8149123018867073,
+        "mean_abs_error": 0.06194488546937436,
+        "overshoot": 0.08506894143612058,
+        "rmse": 0.1482147373335455,
+        "short_cycles": 53.6,
+        "switches": 198.2,
+        "undershoot": 0.8149123018867073,
+        "wear": 412.6
+      },
+      "runs": 5,
+      "scenario": "laggy_sensor",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "bang_bang",
+      "means": {
+        "comfort_pct": 0.25,
+        "energy": 710.8,
+        "final_temp": 17.19996234203321,
+        "max_deviation": 4.123702870421755,
+        "mean_abs_error": 2.908396852410378,
+        "overshoot": 0.002644444444445071,
+        "rmse": 3.3233087597688518,
+        "short_cycles": 0.4,
+        "switches": 13.8,
+        "undershoot": 4.123702870421755,
+        "wear": 15.4
+      },
+      "runs": 5,
+      "scenario": "setback_recovery",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "hysteresis",
+      "means": {
+        "comfort_pct": 0.23166666666666663,
+        "energy": 714.2,
+        "final_temp": 17.19999479441399,
+        "max_deviation": 3.844746524928793,
+        "mean_abs_error": 2.8980633300741987,
+        "overshoot": 0.15449505939444705,
+        "rmse": 3.2973568219058627,
+        "short_cycles": 0.0,
+        "switches": 1.0,
+        "undershoot": 3.844746524928793,
+        "wear": 1.0
+      },
+      "runs": 5,
+      "scenario": "setback_recovery",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "anticipator",
+      "means": {
+        "comfort_pct": 0.2147222222222222,
+        "energy": 707.2,
+        "final_temp": 17.19995739663553,
+        "max_deviation": 4.166212850536804,
+        "mean_abs_error": 2.9449603191438465,
+        "overshoot": 0.027399413980544553,
+        "rmse": 3.3308594211662466,
+        "short_cycles": 0.0,
+        "switches": 3.4,
+        "undershoot": 4.166212850536804,
+        "wear": 3.4
+      },
+      "runs": 5,
+      "scenario": "setback_recovery",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "pid",
+      "means": {
+        "comfort_pct": 0.14416666666666667,
+        "energy": 701.0260423931107,
+        "final_temp": 17.19995101580941,
+        "max_deviation": 4.221061582537482,
+        "mean_abs_error": 3.006124450975444,
+        "overshoot": 0.0,
+        "rmse": 3.3423671445703236,
+        "short_cycles": 2.0,
+        "switches": 5.8,
+        "undershoot": 4.221061582537482,
+        "wear": 13.8
+      },
+      "runs": 5,
+      "scenario": "setback_recovery",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "controller": "pid_windup",
+      "means": {
+        "comfort_pct": 0.17944444444444443,
+        "energy": 707.0174502271557,
+        "final_temp": 17.199977496536437,
+        "max_deviation": 3.993436777868559,
+        "mean_abs_error": 2.9463633990794267,
+        "overshoot": 0.012379215187830538,
+        "rmse": 3.316225166362048,
+        "short_cycles": 2.0,
+        "switches": 5.8,
+        "undershoot": 3.993436777868559,
+        "wear": 13.8
+      },
+      "runs": 5,
+      "scenario": "setback_recovery",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    }
+  ],
+  "scenarios": [
+    "mild",
+    "cold_snap",
+    "door_open",
+    "noisy_sensor",
+    "laggy_sensor",
+    "setback_recovery"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "simulation": true
+}
